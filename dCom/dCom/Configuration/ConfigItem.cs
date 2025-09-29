@@ -1,0 +1,276 @@
+﻿using Common;
+using System;
+using System.Collections.Generic;
+using System.Windows.Media;
+
+namespace dCom.Configuration
+{
+    internal class ConfigItem : IConfigItem
+    {
+        #region Fields
+
+        private PointType registryType;
+        private ushort numberOfRegisters;
+        private ushort startAddress;
+        private ushort decimalSeparatorPlace;
+        private ushort minValue;
+        private ushort maxValue;
+        private ushort defaultValue;
+        private string processingType;
+        private string description;
+        private int acquisitionInterval;
+        private double scalingFactor;
+        private double deviation;
+        private double egu_max;
+        private double egu_min;
+        private ushort abnormalValue;
+        private double highLimit;
+        private double lowLimit;
+        private int secondsPassedSinceLastPoll;
+
+        #endregion Fields
+
+        #region Properties
+
+        public PointType RegistryType
+        {
+            get { return registryType; }
+            set { registryType = value; }
+        }
+
+        public ushort NumberOfRegisters
+        {
+            get { return numberOfRegisters; }
+            set { numberOfRegisters = value; }
+        }
+
+        public ushort StartAddress
+        {
+            get { return startAddress; }
+            set { startAddress = value; }
+        }
+
+        public ushort DecimalSeparatorPlace
+        {
+            get { return decimalSeparatorPlace; }
+            set { decimalSeparatorPlace = value; }
+        }
+
+        public ushort MinValue
+        {
+            get { return minValue; }
+            set { minValue = value; }
+        }
+
+        public ushort MaxValue
+        {
+            get { return maxValue; }
+            set { maxValue = value; }
+        }
+
+        public ushort DefaultValue
+        {
+            get { return defaultValue; }
+            set { defaultValue = value; }
+        }
+
+        public string ProcessingType
+        {
+            get { return processingType; }
+            set { processingType = value; }
+        }
+
+        public string Description
+        {
+            get { return description; }
+            set { description = value; }
+        }
+
+        public int AcquisitionInterval
+        {
+            get { return acquisitionInterval; }
+            set { acquisitionInterval = value; }
+        }
+
+        public double ScaleFactor
+        {
+            get { return scalingFactor; }
+            set { scalingFactor = value; }
+        }
+
+        public double Deviation
+        {
+            get { return deviation; }
+            set { deviation = value; }
+        }
+
+        public double EGU_Max
+        {
+            get { return egu_max; }
+            set { egu_max = value; }
+        }
+
+        public double EGU_Min
+        {
+            get { return egu_min; }
+            set { egu_min = value; }
+        }
+
+        public ushort AbnormalValue
+        {
+            get { return abnormalValue; }
+            set { abnormalValue = value; }
+        }
+
+        public double HighLimit
+        {
+            get { return highLimit; }
+            set { highLimit = value; }
+        }
+
+        public double LowLimit
+        {
+            get { return lowLimit; }
+            set { lowLimit = value; }
+        }
+
+        public int SecondsPassedSinceLastPoll
+        {
+            get { return secondsPassedSinceLastPoll; }
+            set { secondsPassedSinceLastPoll = value; }
+        }
+
+        #endregion Properties
+
+        public ConfigItem(List<string> configurationParameters)
+        {
+            RegistryType = GetRegistryType(configurationParameters[0]);
+            int temp;
+            Int32.TryParse(configurationParameters[1], out temp);
+            NumberOfRegisters = (ushort)temp;
+            Int32.TryParse(configurationParameters[2], out temp);
+            StartAddress = (ushort)temp;
+            Int32.TryParse(configurationParameters[3], out temp);
+            DecimalSeparatorPlace = (ushort)temp;
+            Int32.TryParse(configurationParameters[4], out temp);
+            MinValue = (ushort)temp;
+            Int32.TryParse(configurationParameters[5], out temp);
+            MaxValue = (ushort)temp;
+            Int32.TryParse(configurationParameters[6], out temp);
+            DefaultValue = (ushort)temp;
+            ProcessingType = configurationParameters[7];
+            Description = configurationParameters[8].TrimStart('@');
+
+            // Acquisition interval (# => 1 second)
+            if (configurationParameters[9].Equals("#"))
+            {
+                AcquisitionInterval = 1;
+            }
+            else
+            {
+                Int32.TryParse(configurationParameters[9], out temp);
+                AcquisitionInterval = temp;
+            }
+
+            // A – scale factor (# => 1)
+            if (configurationParameters[10].Equals("#"))
+            {
+                ScaleFactor = 1;
+            }
+            else
+            {
+                Int32.TryParse(configurationParameters[10], out temp);
+                ScaleFactor = temp;
+            }
+
+            // B – deviation (# => 0)
+            if (configurationParameters[11].Equals("#"))
+            {
+                Deviation = 0;
+            }
+            else
+            {
+                Int32.TryParse(configurationParameters[11], out temp);
+                Deviation = temp;
+            }
+
+            // EguMax (# => 100)
+            if (configurationParameters[12].Equals("#"))
+            {
+                EGU_Max = 100;
+            }
+            else
+            {
+                Int32.TryParse(configurationParameters[12], out temp);
+                EGU_Max = temp;
+            }
+
+            // EguMin (# => 0) - fix (was incorrectly set to 100)
+            if (configurationParameters[13].Equals("#"))
+            {
+                EGU_Min = 0;
+            }
+            else
+            {
+                Int32.TryParse(configurationParameters[13], out temp);
+                EGU_Min = temp;
+            }
+
+            // AbnormalValue = opposite of normal (default) state for digital points
+            if (RegistryType == PointType.DIGITAL_OUTPUT || RegistryType == PointType.DIGITAL_INPUT)
+            {
+                AbnormalValue = (ushort)(DefaultValue == 0 ? 1 : 0);
+            }
+            else
+            {
+                AbnormalValue = 0; // not used for analog
+            }
+
+            // High limit (# => no override -> use EGU_Max unless specified) - keep existing mapping to index 15
+            if (configurationParameters[15].Equals("#"))
+            {
+                HighLimit = EGU_Max; // sensible default
+            }
+            else
+            {
+                Int32.TryParse(configurationParameters[15], out temp);
+                HighLimit = temp;
+            }
+
+            // Low limit (# => 20)
+            if (configurationParameters[16].Equals("#"))
+            {
+                LowLimit = 20;
+            }
+            else
+            {
+                Int32.TryParse(configurationParameters[16], out temp);
+                LowLimit = temp;
+            }
+        }
+
+        private PointType GetRegistryType(string registryTypeName)
+        {
+            PointType registryType;
+            switch (registryTypeName)
+            {
+                case "DO_REG":
+                    registryType = PointType.DIGITAL_OUTPUT;
+                    break;
+                case "DI_REG":
+                    registryType = PointType.DIGITAL_INPUT;
+                    break;
+                case "IN_REG":
+                    registryType = PointType.ANALOG_INPUT;
+                    break;
+                case "HR_INT":
+                    registryType = PointType.ANALOG_OUTPUT;
+                    break;
+                default:
+                    registryType = PointType.HR_LONG;
+                    break;
+            }
+            return registryType;
+        }
+    }
+}

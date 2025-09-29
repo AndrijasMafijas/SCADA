@@ -1,0 +1,11 @@
+C:\Users\Korisnik\Desktop\MatijinProjekatAus\ScadaProjekat\dCom\ProcessingModule\bin\Debug\ProcessingModule.dll
+C:\Users\Korisnik\Desktop\MatijinProjekatAus\ScadaProjekat\dCom\ProcessingModule\bin\Debug\ProcessingModule.pdb
+C:\Users\Korisnik\Desktop\MatijinProjekatAus\ScadaProjekat\dCom\ProcessingModule\bin\Debug\Common.dll
+C:\Users\Korisnik\Desktop\MatijinProjekatAus\ScadaProjekat\dCom\ProcessingModule\bin\Debug\Modbus.dll
+C:\Users\Korisnik\Desktop\MatijinProjekatAus\ScadaProjekat\dCom\ProcessingModule\bin\Debug\Common.pdb
+C:\Users\Korisnik\Desktop\MatijinProjekatAus\ScadaProjekat\dCom\ProcessingModule\bin\Debug\Modbus.pdb
+C:\Users\Korisnik\Desktop\MatijinProjekatAus\ScadaProjekat\dCom\ProcessingModule\obj\Debug\ProcessingModule.csproj.AssemblyReference.cache
+C:\Users\Korisnik\Desktop\MatijinProjekatAus\ScadaProjekat\dCom\ProcessingModule\obj\Debug\ProcessingModule.csproj.CoreCompileInputs.cache
+C:\Users\Korisnik\Desktop\MatijinProjekatAus\ScadaProjekat\dCom\ProcessingModule\obj\Debug\Processi.B4D6C848.Up2Date
+C:\Users\Korisnik\Desktop\MatijinProjekatAus\ScadaProjekat\dCom\ProcessingModule\obj\Debug\ProcessingModule.dll
+C:\Users\Korisnik\Desktop\MatijinProjekatAus\ScadaProjekat\dCom\ProcessingModule\obj\Debug\ProcessingModule.pdb
